@@ -1,0 +1,26 @@
+# procwatch example configuration.
+# Copy to /etc/procwatch/myservice.conf and edit. Then run:
+#   procwatch.sh --config /etc/procwatch/myservice.conf
+# From cron (every 2 minutes):
+#   */2 * * * * root /usr/local/sbin/procwatch.sh --config /etc/procwatch/myservice.conf
+
+# PID file written by the watched process (required).
+PIDFILE="/var/run/myservice.pid"
+
+# Directory whose newest file proves the process is producing output,
+# OR a single file to watch. Set one of the two (WATCH_FILE wins).
+WATCH_DIR="/var/lib/myservice/output"
+# WATCH_FILE="/var/lib/myservice/output/latest.log"
+
+# Output is stale if the newest file is older than this (seconds).
+MAX_AGE_SEC=90
+
+# Command run when the process is dead or its output is stale (required).
+# It must restart the process (and may refresh anything the process needs).
+RESTART_CMD="/usr/local/sbin/myservice-start.sh"
+
+# Where to append log lines (optional; empty = no log file).
+LOG_FILE="/var/log/procwatch-myservice.log"
+
+# Lockfile (optional; defaults to "$PIDFILE.lock").
+LOCK_FILE="/var/run/procwatch-myservice.lock"
